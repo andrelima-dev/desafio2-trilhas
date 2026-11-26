@@ -165,7 +165,9 @@ String escolherNivel() {
 
 /// Pergunta se o jogador quer jogar de novo (s/n).
 bool querJogarNovamente() {
-  bool? resposta = normalizarSimNao(lerLinha('\nQuer jogar novamente? (s/n): '));
+  bool? resposta = normalizarSimNao(
+    lerLinha('\nQuer jogar novamente? (s/n): '),
+  );
   while (resposta == null) {
     print(amarelo('Digite "s" para sim ou "n" para não.'));
     resposta = normalizarSimNao(lerLinha('Quer jogar novamente? (s/n): '));
@@ -178,7 +180,8 @@ bool querJogarNovamente() {
 // ============================================================
 
 void mostrarAbertura() {
-  print(ciano(r'''
+  print(
+    ciano(r'''
         *        .            *         .        *
    .        ___                     .
            /   \      QUIZ  MISSÃO  ESPACIAL       .
@@ -187,7 +190,8 @@ void mostrarAbertura() {
      .     /| |\         sobre o Universo!     *
           / | | \
    *       _| |_          .             .
-  '''));
+  '''),
+  );
   print('Bem-vindo(a) a bordo! Responda às perguntas sobre astronomia');
   print('e descubra se você está pronto(a) para explorar o espaço.\n');
 }
@@ -215,8 +219,12 @@ int jogarQuiz(String nome, List<Pergunta> perguntas) {
       acertos++;
       print(verde('Correto, $nome! Mandou bem!'));
     } else {
-      print(vermelho('Errou! A resposta correta era '
-          '${pergunta.correta}) ${pergunta.textoCorreto}.'));
+      print(
+        vermelho(
+          'Errou! A resposta correta era '
+          '${pergunta.correta}) ${pergunta.textoCorreto}.',
+        ),
+      );
     }
   }
 

@@ -1,5 +1,5 @@
 name: quiz_espacial
-description: A sample command-line application.
+description: Quiz de astronomia no terminal feito em Dart (Desafio 2).
 version: 1.0.0
 # repository: https://github.com/my_org/my_repo
 

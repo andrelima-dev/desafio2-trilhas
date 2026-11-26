@@ -15,8 +15,7 @@ class Resultado {
 
   /// Transforma o resultado em uma linha de texto para salvar no arquivo.
   /// O ";" separa os campos, então ele é trocado por "," no nome.
-  String paraLinha() =>
-      '${nome.replaceAll(';', ',')};$acertos;$total;$nivel';
+  String paraLinha() => '${nome.replaceAll(';', ',')};$acertos;$total;$nivel';
 
   /// Lê uma linha do arquivo. Devolve null se a linha estiver com defeito.
   static Resultado? daLinha(String linha) {
@@ -72,10 +71,8 @@ List<Resultado> carregarRanking() {
 /// Adiciona um novo resultado ao arquivo do ranking.
 void salvarResultado(Resultado resultado) {
   try {
-    File(arquivoRanking).writeAsStringSync(
-      '${resultado.paraLinha()}\n',
-      mode: FileMode.append,
-    );
+    File(arquivoRanking)
+        .writeAsStringSync('${resultado.paraLinha()}\n', mode: FileMode.append);
   } catch (e) {
     print(amarelo('Não foi possível salvar o resultado no ranking.'));
   }
@@ -88,7 +85,9 @@ void mostrarRanking(List<Resultado> ranking) {
   int limite = ranking.length < 5 ? ranking.length : 5;
   for (int i = 0; i < limite; i++) {
     Resultado r = ranking[i];
-    print('  ${i + 1}º ${r.nome} - ${r.acertos} de ${r.total} '
-        '(${r.porcentagem.toStringAsFixed(0)}%) - nível ${r.nivel}');
+    print(
+      '  ${i + 1}º ${r.nome} - ${r.acertos} de ${r.total} '
+      '(${r.porcentagem.toStringAsFixed(0)}%) - nível ${r.nivel}',
+    );
   }
 }

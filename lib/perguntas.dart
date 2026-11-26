@@ -74,7 +74,8 @@ final List<Pergunta> bancoDePerguntas = [
 
   // ---------- NÍVEL DIFÍCIL ----------
   Pergunta(
-    enunciado: 'Quanto tempo, aproximadamente, a luz do Sol leva para '
+    enunciado:
+        'Quanto tempo, aproximadamente, a luz do Sol leva para '
         'chegar à Terra?',
     alternativas: ['8 segundos', '8 minutos', '8 horas', '8 dias'],
     correta: 'B',
@@ -98,7 +99,8 @@ final List<Pergunta> bancoDePerguntas = [
     nivel: 'dificil',
   ),
   Pergunta(
-    enunciado: 'Qual é o nome do gigantesco vulcão de Marte, um dos maiores '
+    enunciado:
+        'Qual é o nome do gigantesco vulcão de Marte, um dos maiores '
         'do Sistema Solar?',
     alternativas: ['Monte Olimpo', 'Monte Everest', 'Mauna Kea', 'Monte Etna'],
     correta: 'A',

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'cores.dart';
 import 'pergunta.dart';
+import 'perguntas.dart';
 
 export 'pergunta.dart';
 export 'perguntas.dart';
@@ -22,6 +23,67 @@ String? normalizarResposta(String? entrada) {
     return letra;
   }
   return null;
+}
+
+/// Converte a opção do menu de níveis (1 a 4) no nome do nível.
+/// Devolve null se a opção não existir.
+String? normalizarNivel(String? entrada) {
+  if (entrada == null) {
+    return null;
+  }
+  switch (entrada.trim()) {
+    case '1':
+      return 'facil';
+    case '2':
+      return 'medio';
+    case '3':
+      return 'dificil';
+    case '4':
+      return 'misto';
+    default:
+      return null;
+  }
+}
+
+/// Converte "s"/"sim" em true e "n"/"nao"/"não" em false.
+/// Qualquer outra coisa devolve null (resposta inválida).
+bool? normalizarSimNao(String? entrada) {
+  if (entrada == null) {
+    return null;
+  }
+  String texto = entrada.trim().toLowerCase();
+  if (texto == 's' || texto == 'sim') {
+    return true;
+  } else if (texto == 'n' || texto == 'nao' || texto == 'não') {
+    return false;
+  }
+  return null;
+}
+
+/// Nome do nível para mostrar na tela.
+String nomeDoNivel(String nivel) {
+  switch (nivel) {
+    case 'facil':
+      return 'Fácil';
+    case 'medio':
+      return 'Médio';
+    case 'dificil':
+      return 'Difícil';
+    default:
+      return 'Misto';
+  }
+}
+
+/// Devolve uma NOVA lista com as perguntas do nível escolhido.
+/// No nível "misto" entram todas as perguntas.
+List<Pergunta> perguntasDoNivel(String nivel) {
+  List<Pergunta> selecionadas = [];
+  for (Pergunta pergunta in bancoDePerguntas) {
+    if (nivel == 'misto' || pergunta.nivel == nivel) {
+      selecionadas.add(pergunta);
+    }
+  }
+  return selecionadas;
 }
 
 /// Confere se a letra escolhida é a alternativa correta da pergunta.
@@ -82,6 +144,32 @@ String lerResposta() {
     letra = normalizarResposta(lerLinha('Sua resposta: '));
   }
   return letra;
+}
+
+/// Mostra o menu de níveis e lê a escolha do jogador.
+String escolherNivel() {
+  print(negrito('\nEscolha o nível da missão:'));
+  print('  1) Fácil    - 5 perguntas para quem está começando');
+  print('  2) Médio    - 5 perguntas para exploradores');
+  print('  3) Difícil  - 5 perguntas para astronautas experientes');
+  print('  4) Misto    - todas as 15 perguntas');
+
+  String? nivel = normalizarNivel(lerLinha('Nível (1-4): '));
+  while (nivel == null) {
+    print(amarelo('Opção inválida! Digite 1, 2, 3 ou 4.'));
+    nivel = normalizarNivel(lerLinha('Nível (1-4): '));
+  }
+  return nivel;
+}
+
+/// Pergunta se o jogador quer jogar de novo (s/n).
+bool querJogarNovamente() {
+  bool? resposta = normalizarSimNao(lerLinha('\nQuer jogar novamente? (s/n): '));
+  while (resposta == null) {
+    print(amarelo('Digite "s" para sim ou "n" para não.'));
+    resposta = normalizarSimNao(lerLinha('Quer jogar novamente? (s/n): '));
+  }
+  return resposta;
 }
 
 // ============================================================

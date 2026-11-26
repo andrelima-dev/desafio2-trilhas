@@ -6,8 +6,21 @@ void main() {
   String nome = lerNome();
   print('\nOlá, $nome! Prepare-se para a decolagem...');
 
-  List<Pergunta> perguntas = bancoDePerguntas;
-  int acertos = jogarQuiz(nome, perguntas);
+  bool jogar = true;
+  while (jogar) {
+    String nivel = escolherNivel();
 
-  mostrarResultado(nome, acertos, perguntas.length);
+    // Pega as perguntas do nível e embaralha a ordem.
+    List<Pergunta> perguntas = perguntasDoNivel(nivel);
+    perguntas.shuffle();
+
+    print('\nMissão nível ${nomeDoNivel(nivel)} iniciada. Boa sorte, $nome!');
+    int acertos = jogarQuiz(nome, perguntas);
+
+    mostrarResultado(nome, acertos, perguntas.length);
+
+    jogar = querJogarNovamente();
+  }
+
+  print('\nObrigado por jogar, $nome! Até a próxima missão.');
 }

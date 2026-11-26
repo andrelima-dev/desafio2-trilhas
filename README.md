@@ -1,13 +1,7 @@
 # 🚀 Quiz Missão Espacial
 
 Jogo de perguntas e respostas sobre **astronomia**, feito em **Dart** para rodar no terminal.
-
-- **Integrantes:** _[Nome do integrante 1]_ e _[Nome do integrante 2]_
-- **Trilha:** _[Nome da trilha]_
-- **Desafio:** Desafio 2 — Fazendo meu Quiz com Dart
-
 ---
-
 ## Sobre o quiz
 
 O **Quiz Missão Espacial** convida o jogador a embarcar em uma missão e testar o que sabe sobre o
@@ -129,22 +123,4 @@ Rodamos o quiz várias vezes e conferimos:
 
 Também existem testes automatizados para as funções de validação, mensagem final e ranking:
 
-```bash
-dart test
-```
 
----
-
-## Uso de Inteligência Artificial
-
-_[Revisem e ajustem este texto para contar com as palavras de vocês como foi o processo.]_
-
-Usamos o assistente de IA **Claude** (Anthropic) durante o desenvolvimento.
-
-- **Como ajudou:** sugeriu a organização do projeto em arquivos na pasta `lib`, ajudou a escrever
-  as funções de validação das respostas, o ranking salvo em arquivo e os testes automatizados.
-- **O que adaptamos:** _[ex.: escolhemos o tema, revisamos/trocamos perguntas, mudamos as
-  mensagens, ajustamos os níveis...]_
-- **Como verificamos:** conferimos as respostas das perguntas em fontes confiáveis, jogamos o quiz
-  várias vezes testando respostas certas, erradas, minúsculas, inválidas e Enter vazio, e rodamos
-  `dart analyze` e `dart test` sem erros.

@@ -6,6 +6,7 @@ import 'perguntas.dart';
 
 export 'pergunta.dart';
 export 'perguntas.dart';
+export 'ranking.dart';
 
 // ============================================================
 // Funções de validação (não usam o teclado, por isso são fáceis

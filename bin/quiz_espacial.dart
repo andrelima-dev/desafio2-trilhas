@@ -19,6 +19,12 @@ void main() {
 
     mostrarResultado(nome, acertos, perguntas.length);
 
+    // Salva a partida e mostra o ranking atualizado.
+    Resultado resultado =
+        Resultado(nome, acertos, perguntas.length, nomeDoNivel(nivel));
+    salvarResultado(resultado);
+    mostrarRanking(carregarRanking());
+
     jogar = querJogarNovamente();
   }
 

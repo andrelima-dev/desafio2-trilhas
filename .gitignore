@@ -1,3 +1,6 @@
 # https://dart.dev/tools/private-files
 # Created by `dart pub`
 .dart_tool/
+
+# Ranking local gerado pelo jogo
+ranking.txt

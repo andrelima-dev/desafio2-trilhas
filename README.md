@@ -121,6 +121,6 @@ Rodamos o quiz várias vezes e conferimos:
 - [x] A pontuação final bate com a quantidade de acertos.
 - [x] O ranking salva e ordena os resultados.
 
-Também existem testes automatizados para as funções de validação, mensagem final e ranking:
+Também existem testes automatizados para as funções de validação, mensagem final e ranking
 
 
